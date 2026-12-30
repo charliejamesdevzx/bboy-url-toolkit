@@ -1,0 +1,44 @@
+{
+  "name": "bboy-url-toolkit",
+  "version": "1.0.0",
+  "description": "Encode, decode, parse and clean URLs locally, with warnings for deceptive links.",
+  "keywords": [
+    "url",
+    "url-parser",
+    "url-encoding",
+    "percent-encoding",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "CHARLIE JAMES",
+  "type": "module",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charliejamesdevzx/bboy-url-toolkit.git"
+  },
+  "bugs": "https://github.com/charliejamesdevzx/bboy-url-toolkit/issues",
+  "bin": {
+    "bboy-url-toolkit": "bin/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "typecheck": "tsc",
+    "test": "node --test 'test/**/*.test.js'",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}

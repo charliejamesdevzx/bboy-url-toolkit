@@ -199,3 +199,22 @@ test('enforces the size limit and stays fast at it', () => {
   }
   assert.ok(performance.now() - start < 10_000);
 });
+
+test('clean strips only real trackers and keeps literal question marks and raw encoding', () => {
+  const base = 'https://example.com/p';
+  /** @type {Array<[string, string, string[]]>} */
+  const cases = [
+    ['?a?b=1&gclid=x', '?a?b=1', ['gclid']],
+    ['??gclid=keep&gclid=drop', '??gclid=keep', ['gclid']],
+    ['??utm_source=keep&utm_source=drop', '??utm_source=keep', ['utm_source']],
+    [
+      '?gclid=x&?q=a%20b+c%2f%2F~%7E&utm_medium=x&flag&e=',
+      '??q=a%20b+c%2f%2F~%7E&flag&e=',
+      ['gclid', 'utm_medium'],
+    ],
+    ['?a=b?utm_source=c', '?a=b?utm_source=c', []],
+  ];
+  for (const [input, url, removed] of cases) {
+    assert.deepEqual(clean(base + input), { url: base + url, removed }, input);
+  }
+});

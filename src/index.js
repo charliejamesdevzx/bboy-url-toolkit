@@ -195,12 +195,17 @@ export function clean(text, { extra = [] } = {}) {
     .slice(1)
     .split('&')
     .filter((part) => {
-      const name = new URLSearchParams(part).keys().next().value ?? '';
+      // Supply the query delimiter so a literal leading question mark survives parsing.
+      const name = new URLSearchParams(`?${part}`).keys().next().value ?? '';
       const lower = name.toLowerCase();
       if (!lower.startsWith('utm_') && !blocked.has(lower)) return true;
       removed.push(name);
       return false;
     });
-  if (removed.length > 0) url.search = kept.join('&');
+  if (removed.length > 0) {
+    const query = kept.join('&');
+    // The search setter also consumes one leading question mark.
+    url.search = query ? `?${query}` : '';
+  }
   return { url: url.href, removed };
 }

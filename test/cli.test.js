@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const CLI = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
 
-/** @param {string[]} args @param {string} [input] */
+/** @param {string[]} args @param {string | Buffer} [input] */
 const run = (args, input = '') =>
   spawnSync(process.execPath, [CLI, ...args], { input, encoding: 'utf8', timeout: 10_000 });
 
@@ -47,4 +47,15 @@ test('uses distinct exit codes', () => {
   assert.equal(run(['encode', 'a', 'b']).status, 2);
   assert.equal(run(['encode', '--mode', 'x', 'a']).status, 2);
   assert.equal(run(['encode', '--wat']).status, 2);
+});
+
+test('refuses standard input that is not UTF-8 instead of altering it', () => {
+  for (const command of ['encode', 'decode', 'parse', 'clean', 'inspect']) {
+    const result = run([command], Buffer.from('https://e.test/caf\xe9', 'latin1'));
+    assert.equal(result.status, 1, command);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /not valid UTF-8/);
+  }
+  // A replacement character that is really in the input is ordinary text.
+  assert.equal(run(['encode'], '\uFFFDé').stdout, '%EF%BF%BD%C3%A9\n');
 });

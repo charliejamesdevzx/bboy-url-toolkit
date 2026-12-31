@@ -12,7 +12,7 @@ npm install --global github:charliejamesdevzx/bboy-url-toolkit#v1.0.0
 
 ## Command line
 
-Every command takes its input as an argument or, if there is none, from standard input. Use standard input for a URL that contains a password, because arguments are visible to other processes and saved in shell history.
+Every command takes its input as an argument or, if there is none, from standard input, which must be UTF-8. Use standard input for a URL that contains a password, because arguments are visible to other processes and saved in shell history.
 
 ```console
 $ bboy-url-toolkit encode 'café&crème'

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isUtf8 } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { clean, decode, encode, inspect, parse, UrlError } from '../src/index.js';
@@ -53,6 +54,13 @@ const forOutput = (text) =>
     ? text.replace(/[\p{Cc}\p{Cf}]/gu, (c) => (c === '\n' || c === '\t' ? c : escapeUnits(c)))
     : text;
 
+function readInput() {
+  const bytes = readFileSync(0);
+  // Decoding would replace invalid bytes, so the result would describe some other text.
+  if (!isUtf8(bytes)) throw new UrlError('Standard input is not valid UTF-8');
+  return bytes.toString('utf8').replace(/\r?\n$/, '');
+}
+
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -66,7 +74,7 @@ function main() {
   if (values.help) return console.log(HELP);
   const [command, argument, ...extra] = positionals;
   if (!command || !COMMANDS.includes(command) || extra.length > 0) return stop(HELP, 2);
-  const input = argument ?? readFileSync(0, 'utf8').replace(/\r?\n$/, '');
+  const input = argument ?? readInput();
 
   if (command === 'encode' || command === 'decode') {
     const mode = /** @type {import('../src/index.js').Mode} */ (values.mode);

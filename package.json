@@ -1,6 +1,6 @@
 {
   "name": "bboy-url-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Encode, decode, parse and clean URLs locally, with warnings for deceptive links.",
   "keywords": [
     "url",

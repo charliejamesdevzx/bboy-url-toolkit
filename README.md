@@ -7,7 +7,7 @@ Encode, decode, parse, clean and inspect URLs from the command line or JavaScrip
 Requires Node.js 22 or later.
 
 ```bash
-npm install --global github:charliejamesdevzx/bboy-url-toolkit#v1.0.0
+npm install --global github:charliejamesdevzx/bboy-url-toolkit#v1.0.1
 ```
 
 ## Command line
